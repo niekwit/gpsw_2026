@@ -1,0 +1,2 @@
+set,median_shift_crl,median_shift_other,location_shift,ci_low,ci_high,p_value,n_crl,n_other
+CRL substrates with twin peaks: dPSI shift vs other ORFs with twin peaks,0.12860000000000005,0.08769047619047618,0.04152695032024852,6.585674509451299e-4,0.08449808409154566,0.046199178414171226,63,2847

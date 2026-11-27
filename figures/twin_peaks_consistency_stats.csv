@@ -1,0 +1,4 @@
+test,n_orfs,observed,null_or_reference,p_value
+A: deviation twin vs non-twin (paired Wilcoxon),2387,0.32425000000000004,0,1.2290060085884391e-264
+"B: median within-ORF SD, twin removal vs random removal (permutation)",2910,0.277647281779276,0.37369783099341825,9.99000999000999e-4
+C: per-ORF fraction of random removals doing better (Wilcoxon vs 0.5),2910,0.154,0.5,2.3956325730538228e-306

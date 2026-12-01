@@ -132,8 +132,8 @@ p_a <- ggplot(data, aes(x = dpsi_published, y = dpsi_gpsw)) +
     lineheight = 0.9
   ) +
   labs(
-    x = "dPSI (Timms, et al., 2023)",
-    y = "dPSI (GPSW, no twin peak filtering)",
+    x = "ΔPSI (Timms, et al., 2023)",
+    y = "ΔPSI (GPSW, no twin peak filtering)",
     colour = "Density"
   ) +
   coord_equal(xlim = limits, ylim = limits) +
@@ -234,7 +234,7 @@ dpsi_labels <- profiles |>
     n = n(),
     .groups = "drop"
   ) |>
-  mutate(text = sprintf("dPSI %.2f\n%d barcodes", dpsi, n))
+  mutate(text = sprintf("ΔPSI %.2f\n%d barcodes", dpsi, n))
 
 # Invisible points to create the legend entries
 legend_df <- tibble(
@@ -372,7 +372,7 @@ columns <- tibble(
     "Sum",
     1:6,
     "Sum",
-    "dPSI",
+    "ΔPSI",
     "Original\nread filter",
     "GPSW\nread filter"
   ),
@@ -481,7 +481,13 @@ p_top <- (p_a + labs(tag = "A")) +
 
 p <- p_top / p_c + plot_layout(heights = c(5.2, 1.7))
 
-ggsave(paste0(output, ".pdf"), p, width = 11, height = 6.9)
+ggsave(
+  paste0(output, ".pdf"),
+  p,
+  width = 11,
+  height = 6.9,
+  device = cairo_pdf # Unicode (Δ) in the labels
+)
 
 # Save session info
 writeLines(

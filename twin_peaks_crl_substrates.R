@@ -383,9 +383,9 @@ p_c <- changed |>
     p_label(shift_stats$p_value)
   )) +
   labs(
-    title = "Effect of twin peak filtering on dPSI",
+    title = "Effect of twin peak filtering on ΔPSI",
     x = NULL,
-    y = "dPSI (Twin Peaks Excluded) -\ndPSI (Twin Peaks Included)"
+    y = "ΔPSI (Twin Peaks Excluded) -\nΔPSI (Twin Peaks Included)"
   ) +
   theme_cowplot(10) +
   theme(axis.line.x = element_blank(), axis.ticks.x = element_blank()) +
@@ -400,7 +400,8 @@ ggsave(
   "figures/twin_peaks_crl_substrates.pdf",
   p,
   width = 15,
-  height = 5
+  height = 5,
+  device = cairo_pdf # Unicode (Δ) in the labels
 )
 
 # Save session info

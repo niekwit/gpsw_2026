@@ -50,3 +50,5 @@ rsconnect/
 
 # Claude Code config
 .claude/
+
+*.PNG

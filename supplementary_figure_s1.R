@@ -37,7 +37,7 @@ p_hits <- ggplot(results, aes(ratio, hits_changed)) +
   geom_line(linewidth = 0.5) +
   geom_point(size = 1.5) +
   labs(
-    title = "ORFs whose hit status changes (|dPSI| >= 0.5)",
+    title = "ORFs whose hit status changes (|ΔPSI| >= 0.5)",
     x = "Ratio threshold (second / highest bin)",
     y = "ORFs"
   ) +

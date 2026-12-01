@@ -53,7 +53,8 @@ ggsave(
   p,
   width = 24,
   height = 8.75,
-  units = "cm"
+  units = "cm",
+  device = cairo_pdf # Unicode (Δ) in the labels
 )
 
 # Save session info

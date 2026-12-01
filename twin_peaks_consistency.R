@@ -170,7 +170,7 @@ p_a <- loo_orf |>
   labs(
     title = "Deviation from sibling barcodes",
     x = NULL,
-    y = "|dPSI - median dPSI of\nother non-twin peak barcodes|"
+    y = "|ΔPSI - median ΔPSI of\nother non-twin peak barcodes|"
   ) +
   theme_cowplot(10) +
   theme(axis.line.x = element_blank(), axis.ticks.x = element_blank()) +
@@ -202,7 +202,7 @@ p_b_plot <- ggplot(tibble(stat = null_stat), aes(x = stat)) +
   )) +
   labs(
     title = "Twin peak vs random removal",
-    x = "Median within-ORF dPSI SD",
+    x = "Median within-ORF ΔPSI SD",
     y = "Permutations"
   ) +
   theme_cowplot(10) +
@@ -277,7 +277,8 @@ ggsave(
   "figures/twin_peaks_consistency.pdf",
   p,
   width = 15,
-  height = 5
+  height = 5,
+  device = cairo_pdf # Unicode (Δ) in the labels
 )
 
 # Save session info

@@ -104,7 +104,7 @@ p_a <- ggplot(ddPSI, aes(x = name, y = deltaPSI_difference)) +
     x = (zero_start + zero_end) / 2,
     y = y_limits[2],
     label = paste0(
-      "ddPSI = 0 (no twin peaks)\nn = ",
+      "ΔΔPSI = 0 (no twin peaks)\nn = ",
       format(length(zero_pos), big.mark = ",")
     ),
     vjust = 1,
@@ -131,16 +131,16 @@ p_a <- ggplot(ddPSI, aes(x = name, y = deltaPSI_difference)) +
     guide = "none"
   ) +
   labs(
-    title = "dPSI difference, twin peaks included vs excluded",
+    title = "ΔPSI difference, twin peaks included vs excluded",
     subtitle = paste0(
-      "Red: |dPSI| crosses ",
+      "Red: |ΔPSI| crosses ",
       cutoff,
       " in only one analysis (n = ",
       sum(ddPSI$crosses_cutoff),
       ")"
     ),
-    x = "ORFs, ranked by ddPSI",
-    y = "ddPSI (dPSI Twin Peaks Included -\ndPSI Twin Peaks Excluded)"
+    x = "ORFs, ranked by ΔΔPSI",
+    y = "ΔΔPSI (ΔPSI Twin Peaks Included -\nΔPSI Twin Peaks Excluded)"
   ) +
   theme_cowplot(10) +
   theme(
@@ -199,7 +199,7 @@ dpsi_labels <- profiles |>
   filter(kept) |>
   group_by(orf_id, analysis) |>
   summarise(dpsi = mean(deltaPSI), n = n(), .groups = "drop") |>
-  mutate(text = sprintf("dPSI %.2f\n%d barcodes", dpsi, n))
+  mutate(text = sprintf("ΔPSI %.2f\n%d barcodes", dpsi, n))
 
 # Colour gradient per barcode within each ORF, as in Figure 3B
 profiles <- profiles |>
